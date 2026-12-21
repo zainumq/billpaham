@@ -1,0 +1,139 @@
+{
+  "product": "BillPaham",
+  "context": {
+    "country": "ID",
+    "currency": "IDR"
+  },
+  "extraction": {
+    "provider": "ListrikNusantara",
+    "currency_claim_from_model": "Rp",
+    "billing_period": "November 2026",
+    "due_date": "20 Desember 2026",
+    "usage_kwh": 245,
+    "line_items": [
+      {
+        "label": "Biaya pemakaian 245 kWh",
+        "raw": "353.952",
+        "minor": 353952,
+        "status": "extracted",
+        "reason": null,
+        "is_tax": false
+      },
+      {
+        "label": "Pajak penerangan jalan (PPJ 3%)",
+        "raw": "10.619",
+        "minor": 10619,
+        "status": "extracted",
+        "reason": null,
+        "is_tax": true
+      },
+      {
+        "label": "Biaya administrasi",
+        "raw": "3.000",
+        "minor": 3000,
+        "status": "extracted",
+        "reason": null,
+        "is_tax": false
+      }
+    ],
+    "fields": {
+      "line_items": {
+        "count": 3,
+        "sum_minor": 367571,
+        "status": "extracted",
+        "reason": null
+      },
+      "subtotal": {
+        "raw": "367.571",
+        "minor": 367571,
+        "status": "cannot_verify",
+        "reason": "suspected_invented_equals_total"
+      },
+      "tax_amount": {
+        "raw": "0",
+        "minor": 0,
+        "status": "cannot_verify",
+        "reason": "tax_field_unreliable_line_item_is_evidence"
+      },
+      "total_due": {
+        "raw": "367.571",
+        "minor": 367571,
+        "status": "extracted",
+        "reason": null
+      }
+    }
+  },
+  "verification": {
+    "verdict": "verified",
+    "tolerance_minor": 1,
+    "checks": [
+      {
+        "id": "line_items_vs_subtotal",
+        "status": "cannot_verify",
+        "expected_minor": 367571,
+        "printed_minor": null,
+        "difference_minor": null,
+        "reason": "subtotal_not_visible_or_untrusted",
+        "explanation": {
+          "en": "Cannot verify: subtotal_not_visible_or_untrusted.",
+          "id": "Tidak dapat diverifikasi: subtotal_not_visible_or_untrusted."
+        }
+      },
+      {
+        "id": "subtotal_plus_tax_vs_total",
+        "status": "cannot_verify",
+        "expected_minor": null,
+        "printed_minor": 367571,
+        "difference_minor": null,
+        "reason": "subtotal_not_visible_or_untrusted",
+        "explanation": {
+          "en": "Cannot verify: subtotal_not_visible_or_untrusted.",
+          "id": "Tidak dapat diverifikasi: subtotal_not_visible_or_untrusted."
+        }
+      },
+      {
+        "id": "line_items_plus_tax_vs_total",
+        "status": "verified",
+        "expected_minor": 367571,
+        "printed_minor": 367571,
+        "difference_minor": 0,
+        "tolerance_minor": 1,
+        "reason": null,
+        "explanation": {
+          "en": "Line items plus tax outside line items total Rp367.571, matching the printed total Rp367.571.",
+          "id": "Line items ditambah pajak di luar line items berjumlah Rp367.571, cocok dengan total tercetak Rp367.571."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "code": "currency_claim_ignored",
+        "explanation": {
+          "en": "Model-reported currency \"Rp\" ignored; document context currency IDR used.",
+          "id": "Mata uang dari model \"Rp\" diabaikan; mata uang konteks dokumen IDR yang dipakai."
+        }
+      },
+      {
+        "code": "tax_in_line_items",
+        "explanation": {
+          "en": "Tax already appears as a line item; counted once, inside the line-item sum.",
+          "id": "Pajak sudah muncul sebagai line item; dihitung sekali, di dalam jumlah line items."
+        }
+      },
+      {
+        "code": "tax_field_unreliable",
+        "explanation": {
+          "en": "Extracted tax_amount is 0 or missing while a tax line item exists; the line item is used as evidence.",
+          "id": "tax_amount hasil ekstraksi 0 atau hilang padahal ada line item pajak; line item dipakai sebagai bukti."
+        }
+      },
+      {
+        "code": "subtotal_suspected_invented",
+        "explanation": {
+          "en": "Subtotal equals the total while line items already sum to the total, with no printed-source evidence; treated as suspected-invented and excluded.",
+          "id": "Subtotal sama dengan total padahal line items sudah berjumlah total, tanpa bukti baris tercetak; dianggap tersangka karangan dan dikeluarkan dari cek."
+        }
+      }
+    ]
+  }
+}

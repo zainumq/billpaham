@@ -1,0 +1,125 @@
+{
+  "product": "BillPaham",
+  "context": {
+    "country": "GB",
+    "currency": "GBP"
+  },
+  "extraction": {
+    "provider": "Riverside Water",
+    "currency_claim_from_model": "£",
+    "billing_period": "1 April 2026 - 30 September 2026",
+    "due_date": "21 October 2026",
+    "usage_kwh": "42",
+    "line_items": [
+      {
+        "label": "Water supply",
+        "raw": "77.70",
+        "minor": 7770,
+        "status": "extracted",
+        "reason": null,
+        "is_tax": false
+      },
+      {
+        "label": "Wastewater",
+        "raw": "47.04",
+        "minor": 4704,
+        "status": "extracted",
+        "reason": null,
+        "is_tax": false
+      },
+      {
+        "label": "Standing charge",
+        "raw": "18.26",
+        "minor": 1826,
+        "status": "extracted",
+        "reason": null,
+        "is_tax": false
+      }
+    ],
+    "fields": {
+      "line_items": {
+        "count": 3,
+        "sum_minor": 14300,
+        "status": "extracted",
+        "reason": null
+      },
+      "subtotal": {
+        "raw": "143.00",
+        "minor": 14300,
+        "status": "cannot_verify",
+        "reason": "suspected_invented_equals_total"
+      },
+      "tax_amount": {
+        "raw": "0.00",
+        "minor": 0,
+        "status": "extracted",
+        "reason": null
+      },
+      "total_due": {
+        "raw": "143.00",
+        "minor": 14300,
+        "status": "extracted",
+        "reason": null
+      }
+    }
+  },
+  "verification": {
+    "verdict": "verified",
+    "tolerance_minor": 1,
+    "checks": [
+      {
+        "id": "line_items_vs_subtotal",
+        "status": "cannot_verify",
+        "expected_minor": 14300,
+        "printed_minor": null,
+        "difference_minor": null,
+        "reason": "subtotal_not_visible_or_untrusted",
+        "explanation": {
+          "en": "Cannot verify: subtotal_not_visible_or_untrusted.",
+          "id": "Tidak dapat diverifikasi: subtotal_not_visible_or_untrusted."
+        }
+      },
+      {
+        "id": "subtotal_plus_tax_vs_total",
+        "status": "cannot_verify",
+        "expected_minor": null,
+        "printed_minor": 14300,
+        "difference_minor": null,
+        "reason": "subtotal_not_visible_or_untrusted",
+        "explanation": {
+          "en": "Cannot verify: subtotal_not_visible_or_untrusted.",
+          "id": "Tidak dapat diverifikasi: subtotal_not_visible_or_untrusted."
+        }
+      },
+      {
+        "id": "line_items_plus_tax_vs_total",
+        "status": "verified",
+        "expected_minor": 14300,
+        "printed_minor": 14300,
+        "difference_minor": 0,
+        "tolerance_minor": 1,
+        "reason": null,
+        "explanation": {
+          "en": "Line items plus tax outside line items total £143.00, matching the printed total £143.00.",
+          "id": "Line items ditambah pajak di luar line items berjumlah £143.00, cocok dengan total tercetak £143.00."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "code": "currency_claim_ignored",
+        "explanation": {
+          "en": "Model-reported currency \"£\" ignored; document context currency GBP used.",
+          "id": "Mata uang dari model \"£\" diabaikan; mata uang konteks dokumen GBP yang dipakai."
+        }
+      },
+      {
+        "code": "subtotal_suspected_invented",
+        "explanation": {
+          "en": "Subtotal equals the total while line items already sum to the total, with no printed-source evidence; treated as suspected-invented and excluded.",
+          "id": "Subtotal sama dengan total padahal line items sudah berjumlah total, tanpa bukti baris tercetak; dianggap tersangka karangan dan dikeluarkan dari cek."
+        }
+      }
+    ]
+  }
+}
