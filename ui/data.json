@@ -1,0 +1,834 @@
+{
+  "generated": "2026-12-21T06:06:05.564Z",
+  "cases": [
+    {
+      "id": "us-electricity",
+      "file": "850M-us.stdout",
+      "image": "samples/us-electricity-synthetic.png",
+      "country": "US",
+      "currency": "USD",
+      "field_score": "10/11",
+      "inference_seconds": 116,
+      "title": {
+        "en": "🇺🇸 US electricity",
+        "id": "🇺🇸 Listrik AS"
+      },
+      "note": {
+        "en": "All amounts exact; model currency claim was wrong and ignored.",
+        "id": "Semua nominal persis; klaim mata uang model salah dan diabaikan."
+      },
+      "extraction_raw": {
+        "provider": "NorthStar Electric",
+        "currency": "0.00",
+        "billing_period": "Nov 1, 2026 - Nov 30, 2026",
+        "due_date": "Dec 21, 2026",
+        "usage_kwh": "612",
+        "line_items": [
+          {
+            "label": "Energy charge",
+            "amount": "86.90"
+          },
+          {
+            "label": "Delivery charge",
+            "amount": "35.80"
+          },
+          {
+            "label": "Monthly service fee",
+            "amount": "12.00"
+          }
+        ],
+        "subtotal": "134.70",
+        "tax_amount": "8.08",
+        "total_due": "142.78"
+      },
+      "audit": {
+        "product": "BillPaham",
+        "context": {
+          "country": "US",
+          "currency": "USD"
+        },
+        "extraction": {
+          "provider": "NorthStar Electric",
+          "currency_claim_from_model": "0.00",
+          "billing_period": "Nov 1, 2026 - Nov 30, 2026",
+          "due_date": "Dec 21, 2026",
+          "usage_kwh": "612",
+          "line_items": [
+            {
+              "label": "Energy charge",
+              "raw": "86.90",
+              "minor": 8690,
+              "status": "extracted",
+              "reason": null,
+              "is_tax": false
+            },
+            {
+              "label": "Delivery charge",
+              "raw": "35.80",
+              "minor": 3580,
+              "status": "extracted",
+              "reason": null,
+              "is_tax": false
+            },
+            {
+              "label": "Monthly service fee",
+              "raw": "12.00",
+              "minor": 1200,
+              "status": "extracted",
+              "reason": null,
+              "is_tax": false
+            }
+          ],
+          "fields": {
+            "line_items": {
+              "count": 3,
+              "sum_minor": 13470,
+              "status": "extracted",
+              "reason": null
+            },
+            "subtotal": {
+              "raw": "134.70",
+              "minor": 13470,
+              "status": "extracted",
+              "reason": null
+            },
+            "tax_amount": {
+              "raw": "8.08",
+              "minor": 808,
+              "status": "extracted",
+              "reason": null
+            },
+            "total_due": {
+              "raw": "142.78",
+              "minor": 14278,
+              "status": "extracted",
+              "reason": null
+            }
+          }
+        },
+        "verification": {
+          "verdict": "verified",
+          "tolerance_minor": 1,
+          "checks": [
+            {
+              "id": "line_items_vs_subtotal",
+              "status": "verified",
+              "expected_minor": 13470,
+              "printed_minor": 13470,
+              "difference_minor": 0,
+              "tolerance_minor": 1,
+              "reason": null,
+              "explanation": {
+                "en": "Line items sum to $134.70, matching the printed subtotal $134.70.",
+                "id": "Jumlah line items $134.70, cocok dengan subtotal tercetak $134.70."
+              }
+            },
+            {
+              "id": "subtotal_plus_tax_vs_total",
+              "status": "verified",
+              "expected_minor": 14278,
+              "printed_minor": 14278,
+              "difference_minor": 0,
+              "tolerance_minor": 1,
+              "reason": null,
+              "explanation": {
+                "en": "Subtotal plus tax outside line items is $142.78, matching the printed total $142.78.",
+                "id": "Subtotal ditambah pajak di luar line items $142.78, cocok dengan total tercetak $142.78."
+              }
+            },
+            {
+              "id": "line_items_plus_tax_vs_total",
+              "status": "verified",
+              "expected_minor": 14278,
+              "printed_minor": 14278,
+              "difference_minor": 0,
+              "tolerance_minor": 1,
+              "reason": null,
+              "explanation": {
+                "en": "Line items plus tax outside line items total $142.78, matching the printed total $142.78.",
+                "id": "Line items ditambah pajak di luar line items berjumlah $142.78, cocok dengan total tercetak $142.78."
+              }
+            }
+          ],
+          "notes": [
+            {
+              "code": "currency_claim_ignored",
+              "explanation": {
+                "en": "Model-reported currency \"0.00\" ignored; document context currency USD used.",
+                "id": "Mata uang dari model \"0.00\" diabaikan; mata uang konteks dokumen USD yang dipakai."
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "id-listrik",
+      "file": "850M-id.stdout",
+      "image": "samples/id-listrik-sintetis.png",
+      "country": "ID",
+      "currency": "IDR",
+      "field_score": "8/11",
+      "inference_seconds": 109,
+      "title": {
+        "en": "🇮🇩 Indonesian electricity",
+        "id": "🇮🇩 Listrik Indonesia"
+      },
+      "note": {
+        "en": "Invented subtotal excluded by guard; PPJ tax counted once.",
+        "id": "Subtotal karangan dikeluarkan pengaman; pajak PPJ dihitung sekali."
+      },
+      "extraction_raw": {
+        "provider": "ListrikNusantara",
+        "currency": "Rp",
+        "billing_period": "November 2026",
+        "due_date": "20 Desember 2026",
+        "usage_kwh": 245,
+        "line_items": [
+          {
+            "label": "Biaya pemakaian 245 kWh",
+            "amount": "353.952"
+          },
+          {
+            "label": "Pajak penerangan jalan (PPJ 3%)",
+            "amount": "10.619"
+          },
+          {
+            "label": "Biaya administrasi",
+            "amount": "3.000"
+          }
+        ],
+        "subtotal": "367.571",
+        "tax_amount": "0",
+        "total_due": "367.571"
+      },
+      "audit": {
+        "product": "BillPaham",
+        "context": {
+          "country": "ID",
+          "currency": "IDR"
+        },
+        "extraction": {
+          "provider": "ListrikNusantara",
+          "currency_claim_from_model": "Rp",
+          "billing_period": "November 2026",
+          "due_date": "20 Desember 2026",
+          "usage_kwh": 245,
+          "line_items": [
+            {
+              "label": "Biaya pemakaian 245 kWh",
+              "raw": "353.952",
+              "minor": 353952,
+              "status": "extracted",
+              "reason": null,
+              "is_tax": false
+            },
+            {
+              "label": "Pajak penerangan jalan (PPJ 3%)",
+              "raw": "10.619",
+              "minor": 10619,
+              "status": "extracted",
+              "reason": null,
+              "is_tax": true
+            },
+            {
+              "label": "Biaya administrasi",
+              "raw": "3.000",
+              "minor": 3000,
+              "status": "extracted",
+              "reason": null,
+              "is_tax": false
+            }
+          ],
+          "fields": {
+            "line_items": {
+              "count": 3,
+              "sum_minor": 367571,
+              "status": "extracted",
+              "reason": null
+            },
+            "subtotal": {
+              "raw": "367.571",
+              "minor": 367571,
+              "status": "cannot_verify",
+              "reason": "suspected_invented_equals_total"
+            },
+            "tax_amount": {
+              "raw": "0",
+              "minor": 0,
+              "status": "cannot_verify",
+              "reason": "tax_field_unreliable_line_item_is_evidence"
+            },
+            "total_due": {
+              "raw": "367.571",
+              "minor": 367571,
+              "status": "extracted",
+              "reason": null
+            }
+          }
+        },
+        "verification": {
+          "verdict": "verified",
+          "tolerance_minor": 1,
+          "checks": [
+            {
+              "id": "line_items_vs_subtotal",
+              "status": "cannot_verify",
+              "expected_minor": 367571,
+              "printed_minor": null,
+              "difference_minor": null,
+              "reason": "subtotal_not_visible_or_untrusted",
+              "explanation": {
+                "en": "Cannot verify: subtotal_not_visible_or_untrusted.",
+                "id": "Tidak dapat diverifikasi: subtotal_not_visible_or_untrusted."
+              }
+            },
+            {
+              "id": "subtotal_plus_tax_vs_total",
+              "status": "cannot_verify",
+              "expected_minor": null,
+              "printed_minor": 367571,
+              "difference_minor": null,
+              "reason": "subtotal_not_visible_or_untrusted",
+              "explanation": {
+                "en": "Cannot verify: subtotal_not_visible_or_untrusted.",
+                "id": "Tidak dapat diverifikasi: subtotal_not_visible_or_untrusted."
+              }
+            },
+            {
+              "id": "line_items_plus_tax_vs_total",
+              "status": "verified",
+              "expected_minor": 367571,
+              "printed_minor": 367571,
+              "difference_minor": 0,
+              "tolerance_minor": 1,
+              "reason": null,
+              "explanation": {
+                "en": "Line items plus tax outside line items total Rp367.571, matching the printed total Rp367.571.",
+                "id": "Line items ditambah pajak di luar line items berjumlah Rp367.571, cocok dengan total tercetak Rp367.571."
+              }
+            }
+          ],
+          "notes": [
+            {
+              "code": "currency_claim_ignored",
+              "explanation": {
+                "en": "Model-reported currency \"Rp\" ignored; document context currency IDR used.",
+                "id": "Mata uang dari model \"Rp\" diabaikan; mata uang konteks dokumen IDR yang dipakai."
+              }
+            },
+            {
+              "code": "tax_in_line_items",
+              "explanation": {
+                "en": "Tax already appears as a line item; counted once, inside the line-item sum.",
+                "id": "Pajak sudah muncul sebagai line item; dihitung sekali, di dalam jumlah line items."
+              }
+            },
+            {
+              "code": "tax_field_unreliable",
+              "explanation": {
+                "en": "Extracted tax_amount is 0 or missing while a tax line item exists; the line item is used as evidence.",
+                "id": "tax_amount hasil ekstraksi 0 atau hilang padahal ada line item pajak; line item dipakai sebagai bukti."
+              }
+            },
+            {
+              "code": "subtotal_suspected_invented",
+              "explanation": {
+                "en": "Subtotal equals the total while line items already sum to the total, with no printed-source evidence; treated as suspected-invented and excluded.",
+                "id": "Subtotal sama dengan total padahal line items sudah berjumlah total, tanpa bukti baris tercetak; dianggap tersangka karangan dan dikeluarkan dari cek."
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "us-hardcase",
+      "file": "850M-hard.stdout",
+      "image": "samples/us-electricity-hardcase.png",
+      "country": "US",
+      "currency": "USD",
+      "field_score": "10/11",
+      "inference_seconds": 109,
+      "title": {
+        "en": "⚠️ Hard case: wrong total",
+        "id": "⚠️ Kasus sulit: total salah"
+      },
+      "note": {
+        "en": "Printed total is $10.00 too high and blurred; verifier catches the exact difference.",
+        "id": "Total tercetak $10,00 lebih tinggi dan diburamkan; verifier menangkap selisih persisnya."
+      },
+      "extraction_raw": {
+        "provider": "NorthStar Electric",
+        "currency": "0.00",
+        "billing_period": "Nov 1, 2026 - Nov 30, 2026",
+        "due_date": "Dec 21, 2026",
+        "usage_kwh": "612",
+        "line_items": [
+          {
+            "label": "Energy charge",
+            "amount": "86.90"
+          },
+          {
+            "label": "Delivery charge",
+            "amount": "35.80"
+          },
+          {
+            "label": "Monthly service fee",
+            "amount": "12.00"
+          }
+        ],
+        "subtotal": "134.70",
+        "tax_amount": "8.08",
+        "total_due": "152.78"
+      },
+      "audit": {
+        "product": "BillPaham",
+        "context": {
+          "country": "US",
+          "currency": "USD"
+        },
+        "extraction": {
+          "provider": "NorthStar Electric",
+          "currency_claim_from_model": "0.00",
+          "billing_period": "Nov 1, 2026 - Nov 30, 2026",
+          "due_date": "Dec 21, 2026",
+          "usage_kwh": "612",
+          "line_items": [
+            {
+              "label": "Energy charge",
+              "raw": "86.90",
+              "minor": 8690,
+              "status": "extracted",
+              "reason": null,
+              "is_tax": false
+            },
+            {
+              "label": "Delivery charge",
+              "raw": "35.80",
+              "minor": 3580,
+              "status": "extracted",
+              "reason": null,
+              "is_tax": false
+            },
+            {
+              "label": "Monthly service fee",
+              "raw": "12.00",
+              "minor": 1200,
+              "status": "extracted",
+              "reason": null,
+              "is_tax": false
+            }
+          ],
+          "fields": {
+            "line_items": {
+              "count": 3,
+              "sum_minor": 13470,
+              "status": "extracted",
+              "reason": null
+            },
+            "subtotal": {
+              "raw": "134.70",
+              "minor": 13470,
+              "status": "extracted",
+              "reason": null
+            },
+            "tax_amount": {
+              "raw": "8.08",
+              "minor": 808,
+              "status": "extracted",
+              "reason": null
+            },
+            "total_due": {
+              "raw": "152.78",
+              "minor": 15278,
+              "status": "extracted",
+              "reason": null
+            }
+          }
+        },
+        "verification": {
+          "verdict": "mismatch",
+          "tolerance_minor": 1,
+          "checks": [
+            {
+              "id": "line_items_vs_subtotal",
+              "status": "verified",
+              "expected_minor": 13470,
+              "printed_minor": 13470,
+              "difference_minor": 0,
+              "tolerance_minor": 1,
+              "reason": null,
+              "explanation": {
+                "en": "Line items sum to $134.70, matching the printed subtotal $134.70.",
+                "id": "Jumlah line items $134.70, cocok dengan subtotal tercetak $134.70."
+              }
+            },
+            {
+              "id": "subtotal_plus_tax_vs_total",
+              "status": "mismatch",
+              "expected_minor": 14278,
+              "printed_minor": 15278,
+              "difference_minor": 1000,
+              "tolerance_minor": 1,
+              "reason": "arithmetic_mismatch",
+              "explanation": {
+                "en": "Subtotal plus tax outside line items is $142.78, but the printed total is $152.78 (difference $10.00).",
+                "id": "Subtotal ditambah pajak di luar line items $142.78, tetapi total tercetak $152.78 (selisih $10.00)."
+              }
+            },
+            {
+              "id": "line_items_plus_tax_vs_total",
+              "status": "mismatch",
+              "expected_minor": 14278,
+              "printed_minor": 15278,
+              "difference_minor": 1000,
+              "tolerance_minor": 1,
+              "reason": "arithmetic_mismatch",
+              "explanation": {
+                "en": "Line items plus tax outside line items total $142.78, but the printed total is $152.78 (difference $10.00). The printed total does not match its own charges.",
+                "id": "Line items ditambah pajak di luar line items berjumlah $142.78, tetapi total tercetak $152.78 (selisih $10.00). Total tercetak tidak cocok dengan rincian biayanya sendiri."
+              }
+            }
+          ],
+          "notes": [
+            {
+              "code": "currency_claim_ignored",
+              "explanation": {
+                "en": "Model-reported currency \"0.00\" ignored; document context currency USD used.",
+                "id": "Mata uang dari model \"0.00\" diabaikan; mata uang konteks dokumen USD yang dipakai."
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "uk-water",
+      "file": "850M-uk.stdout",
+      "image": "samples/uk-water-synthetic.png",
+      "country": "GB",
+      "currency": "GBP",
+      "field_score": "10/11",
+      "inference_seconds": 91,
+      "title": {
+        "en": "🇬🇧 UK water",
+        "id": "🇬🇧 Air Inggris"
+      },
+      "note": {
+        "en": "VAT zero-rated; printed subtotal equals total, so the anti-invention guard excludes it — verdict comes from line items + £0.00 tax vs total.",
+        "id": "VAT zero-rated; subtotal tercetak sama dengan total sehingga guard anti-karang mengeluarkannya — verdict dari line items + pajak £0,00 vs total."
+      },
+      "extraction_raw": {
+        "provider": "Riverside Water",
+        "currency": "£",
+        "billing_period": "1 April 2026 - 30 September 2026",
+        "due_date": "21 October 2026",
+        "usage_kwh": "42",
+        "line_items": [
+          {
+            "label": "Water supply",
+            "amount": "77.70"
+          },
+          {
+            "label": "Wastewater",
+            "amount": "47.04"
+          },
+          {
+            "label": "Standing charge",
+            "amount": "18.26"
+          }
+        ],
+        "subtotal": "143.00",
+        "tax_amount": "0.00",
+        "total_due": "143.00"
+      },
+      "audit": {
+        "product": "BillPaham",
+        "context": {
+          "country": "GB",
+          "currency": "GBP"
+        },
+        "extraction": {
+          "provider": "Riverside Water",
+          "currency_claim_from_model": "£",
+          "billing_period": "1 April 2026 - 30 September 2026",
+          "due_date": "21 October 2026",
+          "usage_kwh": "42",
+          "line_items": [
+            {
+              "label": "Water supply",
+              "raw": "77.70",
+              "minor": 7770,
+              "status": "extracted",
+              "reason": null,
+              "is_tax": false
+            },
+            {
+              "label": "Wastewater",
+              "raw": "47.04",
+              "minor": 4704,
+              "status": "extracted",
+              "reason": null,
+              "is_tax": false
+            },
+            {
+              "label": "Standing charge",
+              "raw": "18.26",
+              "minor": 1826,
+              "status": "extracted",
+              "reason": null,
+              "is_tax": false
+            }
+          ],
+          "fields": {
+            "line_items": {
+              "count": 3,
+              "sum_minor": 14300,
+              "status": "extracted",
+              "reason": null
+            },
+            "subtotal": {
+              "raw": "143.00",
+              "minor": 14300,
+              "status": "cannot_verify",
+              "reason": "suspected_invented_equals_total"
+            },
+            "tax_amount": {
+              "raw": "0.00",
+              "minor": 0,
+              "status": "extracted",
+              "reason": null
+            },
+            "total_due": {
+              "raw": "143.00",
+              "minor": 14300,
+              "status": "extracted",
+              "reason": null
+            }
+          }
+        },
+        "verification": {
+          "verdict": "verified",
+          "tolerance_minor": 1,
+          "checks": [
+            {
+              "id": "line_items_vs_subtotal",
+              "status": "cannot_verify",
+              "expected_minor": 14300,
+              "printed_minor": null,
+              "difference_minor": null,
+              "reason": "subtotal_not_visible_or_untrusted",
+              "explanation": {
+                "en": "Cannot verify: subtotal_not_visible_or_untrusted.",
+                "id": "Tidak dapat diverifikasi: subtotal_not_visible_or_untrusted."
+              }
+            },
+            {
+              "id": "subtotal_plus_tax_vs_total",
+              "status": "cannot_verify",
+              "expected_minor": null,
+              "printed_minor": 14300,
+              "difference_minor": null,
+              "reason": "subtotal_not_visible_or_untrusted",
+              "explanation": {
+                "en": "Cannot verify: subtotal_not_visible_or_untrusted.",
+                "id": "Tidak dapat diverifikasi: subtotal_not_visible_or_untrusted."
+              }
+            },
+            {
+              "id": "line_items_plus_tax_vs_total",
+              "status": "verified",
+              "expected_minor": 14300,
+              "printed_minor": 14300,
+              "difference_minor": 0,
+              "tolerance_minor": 1,
+              "reason": null,
+              "explanation": {
+                "en": "Line items plus tax outside line items total £143.00, matching the printed total £143.00.",
+                "id": "Line items ditambah pajak di luar line items berjumlah £143.00, cocok dengan total tercetak £143.00."
+              }
+            }
+          ],
+          "notes": [
+            {
+              "code": "currency_claim_ignored",
+              "explanation": {
+                "en": "Model-reported currency \"£\" ignored; document context currency GBP used.",
+                "id": "Mata uang dari model \"£\" diabaikan; mata uang konteks dokumen GBP yang dipakai."
+              }
+            },
+            {
+              "code": "subtotal_suspected_invented",
+              "explanation": {
+                "en": "Subtotal equals the total while line items already sum to the total, with no printed-source evidence; treated as suspected-invented and excluded.",
+                "id": "Subtotal sama dengan total padahal line items sudah berjumlah total, tanpa bukti baris tercetak; dianggap tersangka karangan dan dikeluarkan dari cek."
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sg-telecom",
+      "file": "850M-sg.stdout",
+      "image": "samples/sg-telecom-synthetic.png",
+      "country": "SG",
+      "currency": "SGD",
+      "field_score": "10/11",
+      "inference_seconds": 93,
+      "title": {
+        "en": "🇸🇬 Singapore telecom",
+        "id": "🇸🇬 Telekom Singapura"
+      },
+      "note": {
+        "en": "GST 9% outside line items.",
+        "id": "GST 9% di luar line items."
+      },
+      "extraction_raw": {
+        "provider": "Meridian Mobile",
+        "currency": "S",
+        "billing_period": "1 November 2026 - 30 November 2026",
+        "due_date": "21 December 2026",
+        "usage_kwh": null,
+        "line_items": [
+          {
+            "label": "Mobile plan 100GB",
+            "amount": "38.00"
+          },
+          {
+            "label": "Caller ID",
+            "amount": "5.00"
+          },
+          {
+            "label": "Roaming pass (7 days)",
+            "amount": "12.50"
+          }
+        ],
+        "subtotal": "55.50",
+        "tax_amount": "5.00",
+        "total_due": "60.50"
+      },
+      "audit": {
+        "product": "BillPaham",
+        "context": {
+          "country": "SG",
+          "currency": "SGD"
+        },
+        "extraction": {
+          "provider": "Meridian Mobile",
+          "currency_claim_from_model": "S",
+          "billing_period": "1 November 2026 - 30 November 2026",
+          "due_date": "21 December 2026",
+          "usage_kwh": null,
+          "line_items": [
+            {
+              "label": "Mobile plan 100GB",
+              "raw": "38.00",
+              "minor": 3800,
+              "status": "extracted",
+              "reason": null,
+              "is_tax": false
+            },
+            {
+              "label": "Caller ID",
+              "raw": "5.00",
+              "minor": 500,
+              "status": "extracted",
+              "reason": null,
+              "is_tax": false
+            },
+            {
+              "label": "Roaming pass (7 days)",
+              "raw": "12.50",
+              "minor": 1250,
+              "status": "extracted",
+              "reason": null,
+              "is_tax": false
+            }
+          ],
+          "fields": {
+            "line_items": {
+              "count": 3,
+              "sum_minor": 5550,
+              "status": "extracted",
+              "reason": null
+            },
+            "subtotal": {
+              "raw": "55.50",
+              "minor": 5550,
+              "status": "extracted",
+              "reason": null
+            },
+            "tax_amount": {
+              "raw": "5.00",
+              "minor": 500,
+              "status": "extracted",
+              "reason": null
+            },
+            "total_due": {
+              "raw": "60.50",
+              "minor": 6050,
+              "status": "extracted",
+              "reason": null
+            }
+          }
+        },
+        "verification": {
+          "verdict": "verified",
+          "tolerance_minor": 1,
+          "checks": [
+            {
+              "id": "line_items_vs_subtotal",
+              "status": "verified",
+              "expected_minor": 5550,
+              "printed_minor": 5550,
+              "difference_minor": 0,
+              "tolerance_minor": 1,
+              "reason": null,
+              "explanation": {
+                "en": "Line items sum to S$55.50, matching the printed subtotal S$55.50.",
+                "id": "Jumlah line items S$55.50, cocok dengan subtotal tercetak S$55.50."
+              }
+            },
+            {
+              "id": "subtotal_plus_tax_vs_total",
+              "status": "verified",
+              "expected_minor": 6050,
+              "printed_minor": 6050,
+              "difference_minor": 0,
+              "tolerance_minor": 1,
+              "reason": null,
+              "explanation": {
+                "en": "Subtotal plus tax outside line items is S$60.50, matching the printed total S$60.50.",
+                "id": "Subtotal ditambah pajak di luar line items S$60.50, cocok dengan total tercetak S$60.50."
+              }
+            },
+            {
+              "id": "line_items_plus_tax_vs_total",
+              "status": "verified",
+              "expected_minor": 6050,
+              "printed_minor": 6050,
+              "difference_minor": 0,
+              "tolerance_minor": 1,
+              "reason": null,
+              "explanation": {
+                "en": "Line items plus tax outside line items total S$60.50, matching the printed total S$60.50.",
+                "id": "Line items ditambah pajak di luar line items berjumlah S$60.50, cocok dengan total tercetak S$60.50."
+              }
+            }
+          ],
+          "notes": [
+            {
+              "code": "currency_claim_ignored",
+              "explanation": {
+                "en": "Model-reported currency \"S\" ignored; document context currency SGD used.",
+                "id": "Mata uang dari model \"S\" diabaikan; mata uang konteks dokumen SGD yang dipakai."
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BillPaham — Universal AI Bill Auditor</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="logo" aria-hidden="true">🧾</div>
+    <div>
+      <h1>BillPaham</h1>
+      <p class="tagline" data-i18n="tagline">Understand Every Bill. Verify Every Charge.</p>
+      <p class="sub" data-i18n="sub">VisionPsy2 reads the bill locally. Deterministic code checks the arithmetic. Nothing is guessed.</p>
+    </div>
+    <div class="lang" role="group" aria-label="Language">
+      <button id="lang-en" class="active">English</button>
+      <button id="lang-id">Indonesia</button>
+    </div>
+  </div>
+  <div class="honest" data-i18n="honest">Demo data: precomputed extractions from VisionPsy2-850M running locally on CPU (~110 s per document on the test VM). Sample bills are synthetic and labelled SAMPLE/CONTOH. This page itself makes no network calls beyond this local server; a whole-product offline claim is not made yet.</div>
+</header>
+
+<main>
+  <nav id="samples" class="samples" aria-label="Sample bills"></nav>
+
+  <section class="grid">
+    <article class="card doc-card">
+      <h2 data-i18n="document">Document</h2>
+      <img id="doc-img" alt="Sample bill document">
+      <p id="doc-meta" class="meta"></p>
+    </article>
+
+    <article class="card">
+      <div class="verdict-row">
+        <h2 data-i18n="audit">Audit result</h2>
+        <span id="verdict" class="badge"></span>
+      </div>
+      <p id="score-line" class="meta"></p>
+      <h3 data-i18n="checks">Arithmetic checks</h3>
+      <ul id="checks" class="checks"></ul>
+      <h3 data-i18n="notes">Uncertainty &amp; guards</h3>
+      <ul id="notes" class="notes"></ul>
+    </article>
+
+    <article class="card">
+      <h2 data-i18n="extraction">Extraction (what the model read)</h2>
+      <table id="fields" class="fields"></table>
+      <details>
+        <summary data-i18n="rawjson">Raw extraction JSON (verbatim model output)</summary>
+        <pre id="raw-json"></pre>
+      </details>
+    </article>
+  </section>
+
+  <footer>
+    <span data-i18n="footer">BillPaham prototype · VisionPsy Hackathon 2027 · Extraction and verification are separate: the model only reads, code decides. Missing values are NOT VISIBLE, never zero. No automatic currency conversion.</span>
+  </footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
