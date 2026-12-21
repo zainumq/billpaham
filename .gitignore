@@ -1,0 +1,12 @@
+# Model weights and inference binaries are not part of this repo
+*.gguf
+llama-mtmd-cli
+llama-cli
+node_modules/
+.DS_Store
+
+
+
+
+
+
