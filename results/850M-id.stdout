@@ -1,0 +1,27 @@
+
+{
+    "provider": "ListrikNusantara",
+    "currency": "Rp",
+    "billing_period": "November 2026",
+    "due_date": "20 Desember 2026",
+    "usage_kwh": 245,
+    "line_items": [
+        {
+            "label": "Biaya pemakaian 245 kWh",
+            "amount": "353.952"
+        },
+        {
+            "label": "Pajak penerangan jalan (PPJ 3%)",
+            "amount": "10.619"
+        },
+        {
+            "label": "Biaya administrasi",
+            "amount": "3.000"
+        }
+    ],
+    "subtotal": "367.571",
+    "tax_amount": "0",
+    "total_due": "367.571"
+}
+
+

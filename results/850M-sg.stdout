@@ -1,0 +1,27 @@
+
+{
+    "provider": "Meridian Mobile",
+    "currency": "S",
+    "billing_period": "1 November 2026 - 30 November 2026",
+    "due_date": "21 December 2026",
+    "usage_kwh": null,
+    "line_items": [
+        {
+            "label": "Mobile plan 100GB",
+            "amount": "38.00"
+        },
+        {
+            "label": "Caller ID",
+            "amount": "5.00"
+        },
+        {
+            "label": "Roaming pass (7 days)",
+            "amount": "12.50"
+        }
+    ],
+    "subtotal": "55.50",
+    "tax_amount": "5.00",
+    "total_due": "60.50"
+}
+
+

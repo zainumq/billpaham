@@ -1,0 +1,27 @@
+
+{
+    "provider": "Riverside Water",
+    "currency": "£",
+    "billing_period": "1 April 2026 - 30 September 2026",
+    "due_date": "21 October 2026",
+    "usage_kwh": "42",
+    "line_items": [
+        {
+            "label": "Water supply",
+            "amount": "77.70"
+        },
+        {
+            "label": "Wastewater",
+            "amount": "47.04"
+        },
+        {
+            "label": "Standing charge",
+            "amount": "18.26"
+        }
+    ],
+    "subtotal": "143.00",
+    "tax_amount": "0.00",
+    "total_due": "143.00"
+}
+
+

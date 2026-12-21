@@ -1,0 +1,27 @@
+
+{
+    "provider": "NorthStar Electric",
+    "currency": "0.00",
+    "billing_period": "Nov 1, 2026 - Nov 30, 2026",
+    "due_date": "Dec 21, 2026",
+    "usage_kwh": "612",
+    "line_items": [
+        {
+            "label": "Energy charge",
+            "amount": "86.90"
+        },
+        {
+            "label": "Delivery charge",
+            "amount": "35.80"
+        },
+        {
+            "label": "Monthly service fee",
+            "amount": "12.00"
+        }
+    ],
+    "subtotal": "134.70",
+    "tax_amount": "8.08",
+    "total_due": "152.78"
+}
+
+
