@@ -1,0 +1,31 @@
+{
+  "document": "uk-water-synthetic.png",
+  "synthetic": true,
+  "source": "Synthetic; no cleanly-licensed public UK water bill found 21 Dec 2026",
+  "provider": "Riverside Water",
+  "country": "GB",
+  "language": "en",
+  "currency": "GBP",
+  "billing_period": "2026-04-01 to 2026-09-30",
+  "due_date": "2026-10-21",
+  "usage_m3": 42,
+  "line_items": [
+    {
+      "label": "Water supply",
+      "amount": 77.7
+    },
+    {
+      "label": "Wastewater",
+      "amount": 47.04
+    },
+    {
+      "label": "Standing charge",
+      "amount": 18.26
+    }
+  ],
+  "subtotal": 143.0,
+  "tax_label": "VAT (zero-rated for domestic water)",
+  "tax_amount": 0.0,
+  "total_due": 143.0,
+  "arithmetic_consistent": true
+}

@@ -1,0 +1,30 @@
+{
+  "document": "id-listrik-sintetis.png",
+  "synthetic": true,
+  "provider": "ListrikNusantara",
+  "country": "ID",
+  "language": "id",
+  "currency": "IDR",
+  "billing_period": "November 2026",
+  "due_date": "2026-12-20",
+  "usage_kwh": 245,
+  "line_items": [
+    {
+      "label": "Biaya pemakaian",
+      "amount": 353952
+    },
+    {
+      "label": "Pajak penerangan jalan (PPJ 3%)",
+      "amount": 10619
+    },
+    {
+      "label": "Biaya administrasi",
+      "amount": 3000
+    }
+  ],
+  "subtotal": null,
+  "tax_label": "Pajak penerangan jalan (PPJ 3%)",
+  "tax_amount": 10619,
+  "total_due": 367571,
+  "arithmetic_consistent": true
+}
